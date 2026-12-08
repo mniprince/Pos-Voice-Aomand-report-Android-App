@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F9"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Top Navy Header Section -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#0C1E3A"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="32dp"
+            android:paddingBottom="48dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@+id/layoutHeaderActions"
+                android:layout_marginEnd="12dp">
+
+                <TextView
+                    android:id="@+id/tvHeaderTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Prime POS"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF" />
+
+                <TextView
+                    android:id="@+id/tvHeaderSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="RB Collection, Suvastu Aroma Center, Dhaka"
+                    android:textSize="13sp"
+                    android:textColor="#94A3B8"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutHeaderActions"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true">
+
+                <ImageButton
+                    android:id="@+id/btnHeaderWhatsApp"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_circle_icon_button"
+                    android:src="@drawable/ic_whatsapp"
+                    android:contentDescription="WhatsApp Support"
+                    android:scaleType="centerInside"
+                    android:padding="9dp"
+                    android:layout_marginEnd="8dp" />
+
+                <ImageButton
+                    android:id="@+id/btnHeaderHelp"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_circle_icon_button"
+                    android:src="@drawable/ic_help"
+                    android:contentDescription="Help and Voice Guide"
+                    android:scaleType="centerInside"
+                    android:padding="9dp" />
+            </LinearLayout>
+
+        </RelativeLayout>
+
+        <!-- Main Content Container (Shifted Upwards over Header) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:layout_marginTop="-28dp">
+
+            <!-- Active Voice / Spoken Command Status Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
+
+                        <View
+                            android:id="@+id/dotStatus"
+                            android:layout_width="10dp"
+                            android:layout_height="10dp"
+                            android:background="@drawable/bg_mic_button"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:id="@+id/tvStatusText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Ready to listen"
+                            android:textSize="13sp"
+                            android:textColor="#64748B"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvTranscript"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Today's sales"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#0F172A" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Horizontal Quick Action Buttons / Filter Chips -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnChipToday"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="Today's sales"
+                        android:textSize="13sp"
+                        android:textColor="#0D9488"
+                        android:textAllCaps="false"
+                        android:paddingHorizontal="16dp"
+                        android:background="@drawable/bg_chip_selected"
+                        android:layout_marginEnd="8dp"
+                        app:backgroundTint="@null" />
+
+                    <Button
+                        android:id="@+id/btnChipYesterday"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="Yesterday"
+                        android:textSize="13sp"
+                        android:textColor="#475569"
+                        android:textAllCaps="false"
+                        android:paddingHorizontal="16dp"
+                        android:background="@drawable/bg_chip_unselected"
+                        android:layout_marginEnd="8dp"
+                        app:backgroundTint="@null" />
+
+                    <Button
+                        android:id="@+id/btnChipLast7Days"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="Last 7 days"
+                        android:textSize="13sp"
+                        android:textColor="#475569"
+                        android:textAllCaps="false"
+                        android:paddingHorizontal="16dp"
+                        android:background="@drawable/bg_chip_unselected"
+                        android:layout_marginEnd="8dp"
+                        app:backgroundTint="@null" />
+
+                    <Button
+                        android:id="@+id/btnChipLastMonth"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="Last Month"
+                        android:textSize="13sp"
+                        android:textColor="#475569"
+                        android:textAllCaps="false"
+                        android:paddingHorizontal="16dp"
+                        android:background="@drawable/bg_chip_unselected"
+                        android:layout_marginEnd="8dp"
+                        app:backgroundTint="@null" />
+
+                    <Button
+                        android:id="@+id/btnChipLastYear"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="Last Year"
+                        android:textSize="13sp"
+                        android:textColor="#475569"
+                        android:textAllCaps="false"
+                        android:paddingHorizontal="16dp"
+                        android:background="@drawable/bg_chip_unselected"
+                        android:layout_marginEnd="8dp"
+                        app:backgroundTint="@null" />
+
+                    <Button
+                        android:id="@+id/btnChipCustomDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="📅 Select Date"
+                        android:textSize="13sp"
+                        android:textColor="#475569"
+                        android:textAllCaps="false"
+                        android:paddingHorizontal="16dp"
+                        android:background="@drawable/bg_chip_unselected"
+                        android:layout_marginEnd="8dp"
+                        app:backgroundTint="@null" />
+
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Main Report Result Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:id="@+id/tvReportCardTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Report"
+                        android:textSize="14sp"
+                        android:textColor="#64748B"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Total Sales -->
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:text="Total Sales"
+                            android:textSize="15sp"
+                            android:textColor="#64748B" />
+
+                        <TextView
+                            android:id="@+id/tvTotalSales"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:text="৳ 0"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F172A" />
+                    </RelativeLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E2E8F0"
+                        android:layout_marginBottom="14dp" />
+
+                    <!-- Total Orders -->
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:text="Total Orders"
+                            android:textSize="15sp"
+                            android:textColor="#64748B" />
+
+                        <TextView
+                            android:id="@+id/tvTotalOrders"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:text="0"
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F172A" />
+                    </RelativeLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#F1F5F9"
+                        android:layout_marginBottom="14dp" />
+
+                    <!-- Item Sold -->
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:text="Item sold"
+                            android:textSize="15sp"
+                            android:textColor="#64748B" />
+
+                        <TextView
+                            android:id="@+id/tvItemSold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:text="0"
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F172A" />
+                    </RelativeLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E2E8F0"
+                        android:layout_marginBottom="14dp" />
+
+                    <!-- Profit -->
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:text="Net Profit"
+                            android:textSize="15sp"
+                            android:textColor="#64748B" />
+
+                        <TextView
+                            android:id="@+id/tvProfit"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:text="৳ 0"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            android:textColor="#0D9488" />
+                    </RelativeLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Hidden TextView for TTS/log compat -->
+            <TextView
+                android:id="@+id/tvResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Bottom Center Microphone Button Area -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="24dp">
+
+        <FrameLayout
+            android:id="@+id/btnSpeakMic"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:background="@drawable/bg_mic_ring"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="10dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_mic_button"
+                android:src="@drawable/ic_mic"
+                android:scaleType="centerInside"
+                android:contentDescription="Tap to speak"
+                android:padding="16dp" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tap to speak"
+            android:textSize="14sp"
+            android:textColor="#64748B"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+
+</FrameLayout>

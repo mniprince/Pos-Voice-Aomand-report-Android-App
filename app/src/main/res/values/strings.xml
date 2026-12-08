@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Prime Pos Report</string>
+    <string name="title_header">Prime POS Report</string>
+    <string name="subtitle_header">RB Collection, Suvastu Aroma Center, Dhaka</string>
+    <string name="label_spoken_command">Spoken Command:</string>
+    <string name="label_report_response">Report Response:</string>
+    <string name="default_transcript">Tap to speak a command&#8230;</string>
+    <string name="initial_result_prompt">Tap \'Tap to Speak\' below to ask for your report.\n\nTap the floating ℹ️ button for help and examples.</string>
+    <string name="default_result_guide">Try asking questions such as:\n\n• \"Hi Prime POS, show today\'s sales report\"\n• \"Hi Prime POS, show yesterday\'s profit\"\n• \"Hi Prime POS, show this month\'s sales report and profit\"\n• \"Hi Prime POS, show last month\'s sales report\"\n• \"Hi Prime POS, show last year sales report\"\n• \"Hi Prime POS, show 7 november 26 to 27 november sales report and profit\"</string>
+    <string name="btn_tap_to_speak">🎤 Tap to Speak</string>
+    <string name="label_whatsapp_support">WhatsApp Support</string>
+    <string name="label_voice_hints">Voice Hints</string>
+    <string name="cd_help_info">Help &amp; Info</string>
+</resources>
